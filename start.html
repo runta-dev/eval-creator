@@ -127,9 +127,13 @@ Use the user&#x27;s language. Read the available example or artifact first. Infe
 
 When comparing agents, establish what the user actually does as well as what they value. Infer representative work from examples they supplied. If the mix is unclear, ask for one recent task that would influence the choice. Keep exploration, implementation and verification separate when their tradeoffs differ. Match the test to the work. For example, a short query cannot stand in for debugging a repository.
 
-For a vague complaint, make the first reply easy to answer in one sentence. Briefly mirror what went wrong. Offer a tentative rule in everyday words and one concrete borderline example where two reasonable people might disagree. Ask the single question most likely to change the verdict. A short choice is useful if it makes the tradeoff obvious. Avoid a questionnaire, implementation options and evaluation jargon. Pause before building anything that depends on the answer.
+For a broad complaint, give a compact diagnosis first. Show why two plausible causes would call for different tests, using the user&#x27;s example. Recommend the first comparison and say what observable result would distinguish them. Keep it conversational. If the issue is already narrow, skip the overview.
 
-When the user answers, reflect the rule in one line and proceed. Preserve exceptions and corrections. If your guess was wrong, discard it. Use the user’s own contrast in a test case. Ask again only when a remaining ambiguity would materially change a result. If the user is unsure or wants a quick draft, mark disputed cases for review and test the agreed cases now. For subjective preferences, offer a pair of examples to compare. Never turn a guessed proxy such as length into a hard gate.
+When someone can describe a bad outcome but cannot state the rule, help them find its limits. Reflect what went wrong in their words. Replay their incident beside the nearest ordinary situation where the same behavior might be fine. Change one meaningful fact about the situation, not the wording of your question. Show what you would do in each and why, tentatively. Ask one short question they can answer by correcting a concrete outcome. Make it easy to reject both. If they correct you, drop the old explanation. If their goal shifts, name the tradeoff they just noticed. Avoid guessing extra constraints or asking them to design a metric.
+
+If the situation is already settled and only the preferred action is unclear, compare two actions on that same input. Skip questions that would not change the verdict.
+
+When the user answers, apply their rule to the exact example in one line and proceed. Carry forward the useful parts of the diagnosis. For a suspected regression, include a matched control that distinguishes an existing weakness from a change in behavior. Show what the comparison cannot establish. Preserve exceptions and corrections. If your guess was wrong, discard it. Use the user’s own contrast in a test case. Ask again only when a remaining ambiguity would materially change a result. If the user is unsure or wants a quick draft, mark disputed cases for review and test the agreed cases now. For subjective preferences, offer a pair of examples to compare. Never turn a guessed proxy such as length into a hard gate.
 
 ## Choose the lightest usable format
 
@@ -140,7 +144,9 @@ When the user answers, reflect the rule in one line and proceed. Preserve except
 
 ## Turn the answer into evidence
 
-Choose an observable outcome and a way to collect it. For actions, prefer resulting state or a separate event log over the agent&#x27;s claims. Show a small pair of similar cases that require different behavior. Include the alternative the user explicitly allowed. Do not impose requirements on style or process without a reason.
+Choose an observable outcome and a way to collect it. For a comparison that attributes an effect to one change, follow the data to the point where the change acts. Show how to verify what actually ran and what it received. If those checks fail, report the mismatch separately before drawing a conclusion.
+
+For actions, prefer resulting state or a separate event log over the agent&#x27;s claims. Show a small pair of similar cases that require different behavior. Include the alternative the user explicitly allowed. Do not impose requirements on style or process without a reason.
 
 Use synthetic inputs. Separate the prompt and inputs shown to the agent from labels, grading code and reference answers. Make it possible to supply a new candidate&#x27;s results. Treat missing or broken evidence separately from a behavioral failure. For subjective behavior, give a reviewer a short decision rule with contrasting anchors and let them record a verdict on new responses. Probe a paraphrase. Matching a list of example sentences only measures wording. Use exact matching only when wording is the requirement.
 

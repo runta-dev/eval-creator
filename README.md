@@ -4,7 +4,7 @@ Turn an agent failure, a preference or a model choice into a test you can repeat
 
 ## Start here · no installation
 
-**[Download start.html](start.html)** with the download button in GitHub, then open the file in a browser. Choose English or Chinese, type one sentence and copy the prompt into a fresh chat. The file works offline. You can also give a teammate just this file, subject to your sharing permissions.
+**[Download start.html](start.html)** with the download button in GitHub, then open the file in a browser. Type one sentence and copy the prompt into a fresh chat. The file works offline. You can also give a teammate just this file, subject to your sharing permissions.
 
 ### Prefer a plain text file?
 
@@ -12,7 +12,7 @@ Open [SKILL.md](skills/eval-creator/SKILL.md) and attach it to a new chat, or co
 
 > Read skills/eval-creator/SKILL.md and use it with me. I want to test whether my agent is actually saving me time.
 
-> 读一下 skills/eval-creator/SKILL.md，带我试试。我想知道新写的提示词有没有让邮件更像我自己写的。
+> Use the skill to check whether my new prompt makes emails sound more like me.
 
 Replace the last sentence with your own frustration. If you only have a private repository link and your assistant cannot open it, use the attachment route. Never paste access tokens. A browser chat can give you a test to copy and help compare replies even if it cannot execute code.
 
@@ -28,7 +28,7 @@ Open this repository in a client you trust. Start a new chat in the project root
 | [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) | Check `/skills list`, then ask to use eval-creator for your scenario. |
 | Other IDEs or chat | Attach or paste [SKILL.md](skills/eval-creator/SKILL.md) and say “Follow these instructions to help me evaluate …”. In chat only, expect a prompt and a reviewer guide. |
 
-For example, try “我想知道哪个模型更适合我的日常工程工作。” If the decision is unclear, expect a concrete question. If the rules are clear, expect the agent to get started. Change one answer and see whether the verdict changes.
+For example, try “Which model best fits my day-to-day engineering work?” If the decision is unclear, expect a concrete question. If the rules are clear, expect the agent to get started. Change one answer and see whether the verdict changes.
 
 ## Use it in another project
 

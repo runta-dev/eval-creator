@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Eval Creator · Start</title>
 <style>
@@ -7,14 +7,14 @@
 header{display:flex;justify-content:space-between;align-items:center}strong{letter-spacing:-.5px}strong:before{content:"";display:inline-block;background:#f17544;width:14px;height:14px;margin-right:10px;transform:skew(-12deg)}
 h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1px;line-height:1.24;margin:8vh 0 10px}
 p,small,summary{color:#52645c}button,textarea{font:inherit;border:1px solid #cdd5ce;border-radius:10px;background:white;color:inherit;padding:10px 14px}button,summary{cursor:pointer}textarea{width:100%;resize:vertical;padding:18px}
-#examples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#examples button,header button{font-size:14px;background:transparent}button:hover{border-color:#25654d}#copy{background:#164f40;color:white;width:100%;font-weight:600;padding:14px;margin-top:12px}#status{display:block;min-height:30px;margin:8px 0 20px}details{border-top:1px solid #daddd6;padding:15px 0}summary{margin-bottom:12px}#out{font:13px/1.5 monospace}
+#examples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#examples button{font-size:14px;background:transparent}button:hover{border-color:#25654d}#copy{background:#164f40;color:white;width:100%;font-weight:600;padding:14px;margin-top:12px}#status{display:block;min-height:30px;margin:8px 0 20px}details{border-top:1px solid #daddd6;padding:15px 0}summary{margin-bottom:12px}#out{font:13px/1.5 monospace}
 </style>
-<main><header><strong>Eval Creator</strong><button id="lang">English</button></header>
-<h1 id="title"></h1><p id="help"></p><div id="examples"></div>
-<textarea id="idea" rows="4" aria-labelledby="title"></textarea>
-<button id="copy"></button><small id="status" role="status"></small>
-<details id="more"><summary id="preview"></summary><textarea id="out" readonly rows="10" aria-labelledby="preview"></textarea></details>
-<small id="note"></small><pre hidden id="skill">---
+<main><header><strong>Eval Creator</strong></header>
+<h1 id="title">What should your AI do better?</h1><p id="help">Write one sentence, copy it and paste it into a fresh AI chat. Leave it blank for help getting started.</p><div id="examples"></div>
+<textarea id="idea" placeholder="Would switching models save me time fixing bugs?" rows="4" aria-labelledby="title"></textarea>
+<button id="copy">Copy prompt</button><small id="status" role="status"></small>
+<details id="more"><summary id="preview">Review the complete prompt</summary><textarea id="out" readonly rows="10" aria-labelledby="preview"></textarea></details>
+<small id="note">This file works offline. Remove private details before pasting.</small><pre hidden id="skill">---
 name: eval-creator
 description: Create a repeatable evaluation from an agent failure, preference, or model comparison. Use when someone wants to prevent a regression, choose an agent for their work, or check a grader. Skip routine bug fixes without a request to evaluate.
 ---
@@ -58,13 +58,36 @@ Make the handoff short. Lead with the rule and what the run establishes. Give on
 </pre></main>
 <script>
 const el=id=>document.getElementById(id)
-const texts=[
-['你想让 AI 做好哪件事？','写一句话，复制后粘贴到常用的 AI 新对话里。没想好也可以留空。','比如，我想知道换个模型修 bug 会不会少返工。','复制到剪贴板','查看要复制的完整内容','本页离线运行，不保存输入。粘贴前请移除私密信息。','已复制。去新对话粘贴，按提示回复就行。','请手动复制下方选中的文字。','请用中文，按照下面的 Skill 带我试一次。','我想试试，请帮我找一个值得测的场景。',[['选模型','我想知道哪个模型最适合我平时的工作。'],['改提示词','我想看看新提示词写出的邮件是不是更像我。'],['防止复发','AI 修 bug 时经常顺手重构无关代码。']]],
-['What should your AI do better?','Write one sentence, copy it and paste into a fresh AI chat. Leave it blank if you want help getting started.','Would switching models save me time fixing bugs?','Copy prompt','Review the complete prompt','Offline. No input is saved. Remove private details before pasting.','Copied. Paste into a new chat to begin.','Copy the selected text below manually.','Guide me in English using the skill below.','Help me find something worth testing.',[['Choose a model','Which model fits my daily work?'],['Try a new prompt','Does my new prompt make emails sound more like me?'],['Catch a regression','My coding agent refactors unrelated code when fixing bugs.']]]]
-let en=Number(!navigator.language.startsWith('zh'))
-function update(){let t=texts[en];el('out').value=t[8]+'\n\n'+el('skill').textContent+'\n\n'+(el('idea').value.trim()||t[9]);el('status').textContent=''}
-function render(){let t=texts[en];document.documentElement.lang=en?'en':'zh';el('lang').textContent=en?'中文':'English';['title','help','idea','copy','preview','note'].forEach((id,i)=>el(id)[i===2?'placeholder':'textContent']=t[i]);el('examples').replaceChildren();for(const [name,idea] of t[10]){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{el('idea').value=idea;update();el('idea').focus()};el('examples').append(b)}update()}
-el('lang').onclick=()=>{en=1-en;render()};el('idea').oninput=update
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('out').value);el('status').textContent=texts[en][6]}catch{el('more').open=true;el('out').select();el('status').textContent=texts[en][7]}}
-render()
+const examples = [
+  ['Choose a model', 'Which model fits my daily work?'],
+  ['Try a new prompt', 'Does my new prompt make emails sound more like me?'],
+  ['Catch a regression', 'My coding agent refactors unrelated code when fixing bugs.']
+]
+function update() {
+  const idea = el('idea').value.trim() || 'Help me find something worth testing.'
+  el('out').value = ['Guide me using the skill below.', el('skill').textContent, idea].join('\n\n')
+  el('status').textContent = ''
+}
+for (const [name, idea] of examples) {
+  const button = document.createElement('button')
+  button.textContent = name
+  button.onclick = () => {
+    el('idea').value = idea
+    update()
+    el('idea').focus()
+  }
+  el('examples').append(button)
+}
+el('idea').oninput = update
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('out').value)
+    el('status').textContent = 'Copied. Paste into a new chat to begin.'
+  } catch {
+    el('more').open = true
+    el('out').select()
+    el('status').textContent = 'Copy the selected text below manually.'
+  }
+}
+update()
 </script></html>

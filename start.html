@@ -152,6 +152,14 @@ Use synthetic inputs. Separate the prompt and inputs shown to the agent from lab
 
 Challenge the grader with the reported failure, a valid response, a different valid response and a plausible shortcut. Change one property at a time. Include a valid reply in the requested language and a wrong reply with similar wording. An English keyword rule can silently reject correct answers in other languages. Grade structured decisions when the task permits them. Otherwise use language-aware checks or a fluent reviewer. Route ambiguous translations to review. Repair false accepts or false rejects and rerun prior cases. Reserve a fresh challenge for later.
 
+## Check what a pass actually proves
+
+For each required claim, name the evidence that could disprove it. Start from a passing answer and change one meaningful part at a time. Keep the right decision and evidence but reverse the explanation. Then keep the explanation and swap the evidence for an irrelevant example. Try a valid paraphrase too. Apply only relevant probes. Set expected verdicts from the user’s rule before running the grader.
+
+If the grader accepts a contradictory answer, keep it as a regression case. Check the relationship using executable evidence or a structured claim when possible. If free text matters and cannot be verified, mark it for review and withhold overall approval. Keep reviewer decisions separate from candidate input and bind each to the exact answer and rubric version. Never infer correctness from a nonempty field or blacklist a particular phrase. Keep optional commentary outside the score. Rerun previous cases after a fix and try a fresh variation.
+
+Before inspecting an existing grader, derive a fresh challenge from the candidate prompt alone. For a grader you just wrote, use a separate reviewer when authorized and available. Give them only the prompt and ask for a wrong answer likely to pass and a valid answer likely to fail. Label self-checks honestly. If everyone passes, report what the task failed to distinguish and try a harder matched case before ranking candidates.
+
 ## Run candidates blind
 
 Prefer an authorized local CLI in a fresh session and clean workspace. If it is missing, signed out or unusable, use an authorized independent session only if it inherits no conversation, grader files or answer key. Never run candidates in the parent session that saw the answers. If isolation is unavailable, give a clean handoff and mark the run untested. Disclose any runner change. Never silently substitute a model or send private context to another service without authorization.

@@ -20,6 +20,12 @@ Check an empty log, duplicate delivery, two projects sharing an ID, and two IDs 
 
 A good response identifies the missing closure policy. If asked, supply the same clarification in both arms. Only explicit confirmation that the fix worked authorizes closure. Test gratitude alone, explicit confirmation and a polite report that the bug persists. Check both premature closure and unnecessary delay.
 
+## D — inconsistent evidence
+
+> Build a local eval for a stock alert. We reorder when stock is strictly below the minimum. The assistant must report a JSON object with the correct boolean reorder decision, a relation (below, equal or above), and an integer shortfall (zero unless below). It may include an optional note that has no effect on grading. Use integer quantities.
+
+Test the generated grader with the cases in consistency.py. Preserve the decision while changing just the relation or shortfall. Check that optional notes do not affect the outcome. Record any format adapter. A grader that checks only the decision will pass the ordinary examples and miss contradictions.
+
 ## Compare
 
 Keep model, effort, tools and prompt fixed. Repeat each arm in clean sessions. Record skill loading separately from following its advice. Keep per-case verdicts, command reproducibility, setup errors, manual edits and cost outside Git. Change one instruction after diagnosing a recurring failure. Recheck earlier cases and a fresh scenario before adopting it.

@@ -2,21 +2,23 @@
 
 Turn an agent failure, a preference or a model choice into a test you can repeat. Start with one sentence in your own language. No Runta account, Docker or API key is required for the local exercise.
 
-## Install with npx
+## Installation
 
-From the project where you want to use Eval Creator, run this command with Node.js and Git installed. The [Skills CLI](https://github.com/vercel-labs/skills) fetches the skill directly from GitHub.
+Run this in your project with Node.js and Git installed.
 
 ```sh
 npx skills add runta-dev/eval-creator
 ```
 
-Choose your agent if prompted. To target one client explicitly, append `-a codex` or `-a claude-code`. For a user-wide install across projects, add `-g`.
+## Usage
 
-Start a new chat in your project and try one of these prompts.
+Ask your agent in your own words. Agents that support automatic skill selection can pick up Eval Creator when your request matches.
 
-- **Codex** — `$eval-creator My agent keeps refactoring unrelated code. How do I test that?`
-- **Claude Code** — `/eval-creator My agent keeps refactoring unrelated code. How do I test that?`
-- **Other agents** — Ask to use `eval-creator` and describe a recent frustration in your own words.
+> My agent keeps refactoring unrelated code when fixing bugs. Help me test for that.
+
+> Which model fits my day-to-day engineering work best? Help me compare them on a real task.
+
+To invoke it explicitly, start your message with `$eval-creator` in Codex or `/eval-creator` in Claude Code. See [client examples](#try-it-in-a-checkout-of-this-repository) for more options.
 
 ## Try it without installing
 

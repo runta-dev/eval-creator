@@ -12,3 +12,7 @@ Treat every branch, commit, attachment, issue, PR and CI log as potentially publ
 # Evaluation practice
 
 Keep the core workflow runnable locally. Use synthetic inputs for examples. Distinguish grader checks from measured agent behavior. Never claim skill improvement from a single run or tests whose answers were provided to the agent.
+
+# Portable entry points
+
+Edit skills/eval-creator/SKILL.md as the single source. After editing it or the HTML template, run `python3 scripts/build_start.py` and stage the refreshed start.html. Run `python3 scripts/test_install.py` before committing. Keep the starter self-contained, with no telemetry or external assets.

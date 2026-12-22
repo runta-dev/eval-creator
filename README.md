@@ -1,27 +1,49 @@
-# eval-creator
-A local-first skill for turning agent failures and expectations into reproducible evaluations, with optional Runta integration.
+# Eval Creator
 
-## Try the skill in Codex
+Turn an agent failure, a preference or a model choice into a test you can repeat. Start with one sentence in your own language. No Runta account, Docker or API key is required for the local exercise.
 
-From a fresh clone, run these commands at the repository root. This installs the skill for this checkout only. If the destination already exists, review your local copy before updating it.
+## Start here · no installation
+
+**[Download start.html](start.html)** with the download button in GitHub, then open the file in a browser. Choose English or Chinese, type one sentence and copy the prompt into a fresh chat. The file works offline. You can also give a teammate just this file, subject to your sharing permissions.
+
+### Prefer a plain text file?
+
+Open [SKILL.md](skills/eval-creator/SKILL.md) and attach it to a new chat, or copy its contents. Send one sentence. If your assistant can already read this checkout, just paste this message.
+
+> Read skills/eval-creator/SKILL.md and use it with me. I want to test whether my agent is actually saving me time.
+
+> 读一下 skills/eval-creator/SKILL.md，带我试试。我想知道新写的提示词有没有让邮件更像我自己写的。
+
+Replace the last sentence with your own frustration. If you only have a private repository link and your assistant cannot open it, use the attachment route. Never paste access tokens. A browser chat can give you a test to copy and help compare replies even if it cannot execute code.
+
+## Try it in a fresh checkout
+
+Open this repository in a client you trust. Start a new chat in the project root. The project skill directories link to [one source file](skills/eval-creator/SKILL.md). No install command is needed when your client follows those links.
+
+| Client | Try this |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `$eval-creator My agent keeps refactoring unrelated code. How do I test that?` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/eval-creator My agent closes tickets when customers say thanks. Help me test it.` |
+| [Cursor](https://cursor.com/docs/context/skills) | Select eval-creator from the slash menu or ask to use it by name. |
+| [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) | Check `/skills list`, then ask to use eval-creator for your scenario. |
+| Other IDEs or chat | Attach or paste [SKILL.md](skills/eval-creator/SKILL.md) and say “Follow these instructions to help me evaluate …”. In chat only, expect a prompt and a reviewer guide. |
+
+For example, try “我想知道哪个模型更适合我的日常工程工作。” If the decision is unclear, expect a concrete question. If the rules are clear, expect the agent to get started. Change one answer and see whether the verdict changes.
+
+## Use it in another project
+
+From this repository, run the following command with Python 3.9+ and your project's actual path.
 
 ```sh
-mkdir -p .agents/skills
-test ! -e .agents/skills/eval-creator && cp -R skills/eval-creator .agents/skills/
+python3 scripts/install.py /path/to/project
 ```
 
-Start a new Codex chat in this checkout and try a real frustration in your own words. For example,
+This copies only the skill and its UI metadata into the project's `.agents/skills` and `.claude/skills`. Add `--client codex`, `--client cursor`, `--client gemini` or `--client claude` for one location. Restart the client or reload its skills. Copies do not track updates. The installer stops if a different copy exists. Review local changes before replacing one.
 
-> $eval-creator My coding assistant fixes the bug but keeps refactoring unrelated code. Help me turn that into a repeatable local test.
+If your checkout does not preserve symlinks, use the copy command on a separate project or attach the source file directly. If you followed the older manual Codex setup in this checkout, move your local copy outside the checkout before pulling the linked version. Keep any edits.
 
-Try changing your answer about whether adding a regression test is allowed. Check that the verdict actually changes. No Runta account or Docker setup is required for this exercise. Use synthetic examples and keep private inputs outside the repo.
+## Check the grader
 
-[Conversation exercises](evals/conversation.md) cover ambiguous requests and cases where the agent should get straight to work.
+Run `python3 evals/lesson.py` to see why two simple CSV graders misclassify valid or broken output. The exit status checks the third grader. Try [conversation exercises](evals/conversation.md) and [practice tasks](evals/tasks.md) in fresh sessions, keeping reviewer notes separate.
 
-## Start with a five-minute experiment
-
-A tool must return CSV with exactly two rows, item,count and tea,3. Media type parameters and valid CSV quoting may vary. Predict which mistakes a byte comparison makes, then run `python3 evals/lesson.py` with no dependencies. The first two graders are deliberately flawed. The exit status tests the third grader only.
-
-Read [the skill](skills/eval-creator/SKILL.md) and try [three practice tasks](evals/tasks.md). For the second task, sketch two valid and two invalid delivery logs before reading the review notes. Keep the grader outside the agent's input.
-
-See [development rules](AGENTS.md) before contributing. The staged-file check is optional per clone and supplements manual review.
+Use synthetic inputs. Keep private data outside this checkout and review generated code before running it. See [development rules](AGENTS.md).

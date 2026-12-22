@@ -1,7 +1,7 @@
 ---
 name: eval-creator
 license: MIT
-description: Create a repeatable evaluation from an agent failure, preference, or model comparison. Use when someone wants to prevent a regression, choose an agent for their work, or check a grader. Skip routine bug fixes without a request to evaluate.
+description: Create a repeatable evaluation from an agent failure, preference, or model comparison. Use when someone wants to prevent a regression, decide whether to use a skill or agent, or check a grader. Skip routine bug fixes without a request to evaluate.
 ---
 
 # Eval Creator
@@ -25,6 +25,16 @@ When someone can describe a bad outcome but cannot state the rule, help them fin
 If the situation is already settled and only the preferred action is unclear, compare two actions on that same input. Skip questions that would not change the verdict.
 
 When the user answers, apply their rule to the exact example in one line and proceed. Carry forward the useful parts of the diagnosis. For a suspected regression, include a matched control that distinguishes an existing weakness from a change in behavior. Show what the comparison cannot establish. Preserve exceptions and corrections. If your guess was wrong, discard it. Use the user’s own contrast in a test case. Ask again only when a remaining ambiguity would materially change a result. If the user is unsure or wants a quick draft, mark disputed cases for review and test the agreed cases now. For subjective preferences, offer a pair of examples to compare. Never turn a guessed proxy such as length into a hard gate.
+
+## Choose evidence before writing the grader
+
+State the decision and what result would change it. For skill adoption, consider when to enable it on the user's own work. Ask yourself whether two outputs could pass every check and still differ in a way that changes the choice. Cover that gap directly.
+
+- Check required behavior with executable tests where possible. Keep blocking failures visible regardless of preference.
+- For performance, measure the relevant quantity under matched conditions. Report units, variation and practical impact against the user's target. Skip voting when measurements settle the question.
+- For taste or fit, let the user compare actual outputs. Combine these methods when the decision depends on both quality and cost. Keep the results separate.
+
+When experience matters, deliver a private side-by-side comparison in the original medium. For motion, let the user trigger and replay both implementations in the same setting. Randomize sides per pair, keep a private mapping to run IDs and hide identities, scores and costs until the user chooses. Ask which they would ship. Record A, B, no difference or neither against the exact pair. Reveal the mapping and tradeoffs after voting, then update the recommendation. If artifacts or review are missing, mark preference pending and give the shortest way to collect it. Never substitute a mockup, a test count or your own vote for the user's experience.
 
 ## Choose the lightest usable format
 
@@ -69,7 +79,9 @@ Record model, client, tool access, manual fixes and missing capabilities next to
 
 ## Hand off the evaluation
 
-Make the handoff short. Lead with the rule and what the run establishes. Give one immediate next action. For a first try, keep setup optional and offer to score the returned answers here. Keep review instructions out of the prompt the user will copy to a candidate. Give the rerun command, how to supply real evidence and one limitation. Distinguish fixture checks from an actual agent run. Keep private inputs local. Preserve the pass rule when packaging for Harbor or Runta. For a Harbor directory and skill-enabled image, see the [packaging guide](references/runta.md#export-a-harbor-task).
+Lead with an answer to the original decision. For adoption, recommend default use, use in named situations, skipping it or withholding judgment. Cite the decisive observation, tradeoff and scope. Explain what could change the advice. A tentative choice to keep the current setup does not establish that a skill is worse. If evidence is insufficient, name the smallest next comparison that would resolve the gap. For a design-only request, give the decision rule for future results without claiming an outcome.
+
+Keep the handoff short. For a first try, keep setup optional and offer to score the returned answers here. Keep review instructions out of the prompt the user will copy to a candidate. Give the rerun command, how to supply real evidence and one limitation. Distinguish fixture checks from an actual agent run. Keep private inputs local. Preserve the pass rule when packaging for Harbor or Runta. For a Harbor directory and skill-enabled image, see the [packaging guide](references/runta.md#export-a-harbor-task).
 
 ## When someone wants to share or rerun on Runta
 

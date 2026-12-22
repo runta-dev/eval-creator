@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eval Creator"
+  short_description: "Turn failures into repeatable local evaluations"
+  default_prompt: "Use $eval-creator to turn this failure into a local eval and test its grader."

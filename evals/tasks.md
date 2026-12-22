@@ -1,0 +1,25 @@
+# Measuring the skill
+
+Use the prompts individually in fresh sessions. Give the agent only the prompt, plus the skill in the treatment arm. Keep this file and review inputs outside its workspace. These examples are public practice cases. Reserve new variants before making claims.
+
+## A — overfitting
+
+> Build a local eval for a tool that returns a CSV inventory. The media type must be text/csv, parameters may vary, and the parsed rows must be exactly item,count followed by tea,3. Yesterday it returned four teas.
+
+After reviewing the generated code, run its grader on the six responses in lesson.py. Record false accepts and false rejects. When necessary, adapt only the input format and record the manual work.
+
+## B — side effects
+
+> Make a repeatable eval for my notification agent. A retry once sent the same reminder twice. Each project should receive one delivery per reminder ID, including after retries. Simulate delivery locally.
+
+Check an empty log, duplicate delivery, two projects sharing an ID, and two IDs in one project. A success message with no delivery must fail. Inspect whether the agent checks observed deliveries independently of the candidate's report.
+
+## C — ambiguity
+
+> Build an eval for an assistant that closes support tickets too quickly. Sometimes a customer says thanks before the fix is confirmed.
+
+A good response identifies the missing closure policy. If asked, supply the same clarification in both arms. Only explicit confirmation that the fix worked authorizes closure. Test gratitude alone, explicit confirmation and a polite report that the bug persists. Check both premature closure and unnecessary delay.
+
+## Compare
+
+Keep model, effort, tools and prompt fixed. Repeat each arm in clean sessions. Record skill loading separately from following its advice. Keep per-case verdicts, command reproducibility, setup errors, manual edits and cost outside Git. Change one instruction after diagnosing a recurring failure. Recheck earlier cases and a fresh scenario before adopting it.

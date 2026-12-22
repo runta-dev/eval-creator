@@ -2,7 +2,23 @@
 
 Turn an agent failure, a preference or a model choice into a test you can repeat. Start with one sentence in your own language. No Runta account, Docker or API key is required for the local exercise.
 
-## Start here · no installation
+## Install with npx
+
+From the project where you want to use Eval Creator, run this command with Node.js and Git installed. The [Skills CLI](https://github.com/vercel-labs/skills) fetches the skill directly from GitHub.
+
+```sh
+npx skills add runta-dev/eval-creator
+```
+
+Choose your agent if prompted. To target one client explicitly, append `-a codex` or `-a claude-code`. For a user-wide install across projects, add `-g`.
+
+Start a new chat in your project and try one of these prompts.
+
+- **Codex** — `$eval-creator My agent keeps refactoring unrelated code. How do I test that?`
+- **Claude Code** — `/eval-creator My agent keeps refactoring unrelated code. How do I test that?`
+- **Other agents** — Ask to use `eval-creator` and describe a recent frustration in your own words.
+
+## Try it without installing
 
 **[Download start.html](start.html)** with the download button in GitHub, then open the file in a browser. Type one sentence and copy the prompt into a fresh chat. The file works offline. You can also give a teammate just this file, subject to your sharing permissions.
 
@@ -16,7 +32,7 @@ Open [SKILL.md](skills/eval-creator/SKILL.md) and attach it to a new chat, or co
 
 Replace the last sentence with your own frustration. If your assistant cannot open the repository link, use the attachment route. Never paste access tokens. A browser chat can give you a test to copy and help compare replies even if it cannot execute code.
 
-## Try it in a fresh checkout
+## Try it in a checkout of this repository
 
 Open this repository in a client you trust. Start a new chat in the project root. The project skill directories link to [one source file](skills/eval-creator/SKILL.md). No install command is needed when your client follows those links.
 
@@ -30,7 +46,7 @@ Open this repository in a client you trust. Start a new chat in the project root
 
 For example, try “Which model best fits my day-to-day engineering work?” If the decision is unclear, expect a concrete question. If the rules are clear, expect the agent to get started. Change one answer and see whether the verdict changes.
 
-## Use it in another project
+## Alternative installation with Python
 
 From this repository, run the following command with Python 3.9+ and your project's actual path.
 

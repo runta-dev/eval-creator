@@ -13,7 +13,7 @@ if not root.is_dir():
     parser.error('Choose an existing project directory')
 folders = ['.agents', '.claude'] if args.client == 'all' else [
     '.claude' if args.client == 'claude' else '.agents']
-files = ['SKILL.md', 'agents/openai.yaml']
+files = ['SKILL.md', 'agents/openai.yaml', 'LICENSE.txt']
 pending = []
 for folder in folders:
     dst = root / folder / 'skills' / source.name

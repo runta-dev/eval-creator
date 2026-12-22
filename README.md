@@ -14,7 +14,7 @@ Open [SKILL.md](skills/eval-creator/SKILL.md) and attach it to a new chat, or co
 
 > Use the skill to check whether my new prompt makes emails sound more like me.
 
-Replace the last sentence with your own frustration. If you only have a private repository link and your assistant cannot open it, use the attachment route. Never paste access tokens. A browser chat can give you a test to copy and help compare replies even if it cannot execute code.
+Replace the last sentence with your own frustration. If your assistant cannot open the repository link, use the attachment route. Never paste access tokens. A browser chat can give you a test to copy and help compare replies even if it cannot execute code.
 
 ## Try it in a fresh checkout
 
@@ -38,7 +38,7 @@ From this repository, run the following command with Python 3.9+ and your projec
 python3 scripts/install.py /path/to/project
 ```
 
-This copies only the skill and its UI metadata into the project's `.agents/skills` and `.claude/skills`. Add `--client codex`, `--client cursor`, `--client gemini` or `--client claude` for one location. Restart the client or reload its skills. Copies do not track updates. The installer stops if a different copy exists. Review local changes before replacing one.
+This copies the skill, its MIT license and its UI metadata into the project's `.agents/skills` and `.claude/skills`. Add `--client codex`, `--client cursor`, `--client gemini` or `--client claude` for one location. Restart the client or reload its skills. Copies do not track updates. The installer stops if a different copy exists. Review local changes before replacing one.
 
 If your checkout does not preserve symlinks, use the copy command on a separate project or attach the source file directly. If you followed the older manual Codex setup in this checkout, move your local copy outside the checkout before pulling the linked version. Keep any edits.
 
@@ -47,3 +47,7 @@ If your checkout does not preserve symlinks, use the copy command on a separate 
 Run `python3 evals/lesson.py` to see why two simple CSV graders misclassify valid or broken output. The exit status checks the third grader. Try [conversation exercises](evals/conversation.md) and [practice tasks](evals/tasks.md) in fresh sessions, keeping reviewer notes separate.
 
 Use synthetic inputs. Keep private data outside this checkout and review generated code before running it. See [development rules](AGENTS.md).
+
+## License
+
+[MIT](LICENSE). The portable skill includes a [copy of the license](skills/eval-creator/LICENSE.txt).

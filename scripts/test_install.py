@@ -25,6 +25,13 @@ class InstallTest(unittest.TestCase):
             from html import escape
             self.assertIn(escape(SOURCE.read_text(encoding='utf-8')), page.read_text(encoding='utf-8'))
 
+    def test_license(self):
+        from html import escape
+        notice = (ROOT / 'LICENSE').read_text(encoding='utf-8')
+        self.assertEqual(notice, (SOURCE.parent / 'LICENSE.txt').read_text(encoding='utf-8'))
+        self.assertIn('license: MIT', SOURCE.read_text(encoding='utf-8').split('---')[1].splitlines())
+        self.assertIn(escape(notice), (ROOT / 'start.html').read_text(encoding='utf-8'))
+
     def test_copy(self):
         for client in ['all', 'codex', 'gemini', 'cursor', 'claude']:
             with self.subTest(client=client), TemporaryDirectory() as folder:
@@ -36,6 +43,7 @@ class InstallTest(unittest.TestCase):
                 for path in files:
                     self.assertEqual(path.read_bytes(), SOURCE.read_bytes())
                     self.assertTrue((path.parent / 'agents/openai.yaml').is_file())
+                    self.assertEqual((path.parent / 'LICENSE.txt').read_bytes(), (ROOT / 'LICENSE').read_bytes())
                 files[0].write_text('local edit')
                 self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
                 self.assertEqual(files[0].read_text(), 'local edit')

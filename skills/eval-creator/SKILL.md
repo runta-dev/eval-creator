@@ -1,5 +1,6 @@
 ---
 name: eval-creator
+license: MIT
 description: Create a repeatable evaluation from an agent failure, preference, or model comparison. Use when someone wants to prevent a regression, choose an agent for their work, or check a grader. Skip routine bug fixes without a request to evaluate.
 ---
 

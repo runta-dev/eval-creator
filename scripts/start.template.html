@@ -12,9 +12,11 @@ p,small,summary{color:#52645c}button,textarea{font:inherit;border:1px solid #cdd
 <main><header><strong>Eval Creator</strong></header>
 <h1 id="title">What should your AI do better?</h1><p id="help">Write one sentence, copy it and paste it into a fresh AI chat. Leave it blank for help getting started.</p><div id="examples"></div>
 <textarea id="idea" placeholder="Would switching models save me time fixing bugs?" rows="4" aria-labelledby="title"></textarea>
+<label><input id="includeRunta" type="checkbox"> Include the Runta guide for hosted runs and sharing</label><br>
 <button id="copy">Copy prompt</button><small id="status" role="status"></small>
 <details id="more"><summary id="preview">Review the complete prompt</summary><textarea id="out" readonly rows="10" aria-labelledby="preview"></textarea></details>
 <small id="note">This file works offline. Remove private details before pasting.</small>
+<details><summary>Runta guide</summary><pre id="runta" style="white-space:pre-wrap;overflow-wrap:anywhere"><!--RUNTA--></pre></details>
 <details><summary>MIT License</summary><pre style="white-space:pre-wrap"><!--LICENSE--></pre></details>
 <pre hidden id="skill"><!--SKILL--></pre></main>
 <script>
@@ -26,7 +28,7 @@ const examples = [
 ]
 function update() {
   const idea = el('idea').value.trim() || 'Help me find something worth testing.'
-  el('out').value = ['Guide me using the skill below.', el('skill').textContent, idea].join('\n\n')
+  el('out').value = ['Guide me using the skill below.', el('skill').textContent, el('includeRunta').checked ? el('runta').textContent : '', idea].filter(Boolean).join('\n\n')
   el('status').textContent = ''
 }
 for (const [name, idea] of examples) {
@@ -40,6 +42,7 @@ for (const [name, idea] of examples) {
   el('examples').append(button)
 }
 el('idea').oninput = update
+el('includeRunta').onchange = update
 el('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(el('out').value)

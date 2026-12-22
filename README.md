@@ -48,6 +48,10 @@ Run `python3 evals/lesson.py` to see why two simple CSV graders misclassify vali
 
 Use synthetic inputs. Keep private data outside this checkout and review generated code before running it. See [development rules](AGENTS.md).
 
+## Share a reusable evaluation
+
+Ask your agent to “prepare this evaluation for a teammate on Runta and show me what they will see.” The agent drafts a preview from the task and tests for your approval. See the [Runta guide](skills/eval-creator/references/runta.md) for a runnable example and the review flow. In the offline starter, select **Include the Runta guide**. Sharing depends on the tools available in your deployment.
+
 ## License
 
 [MIT](LICENSE). The portable skill includes a [copy of the license](skills/eval-creator/LICENSE.txt).

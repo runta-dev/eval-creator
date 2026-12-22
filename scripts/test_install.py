@@ -8,6 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'skills/eval-creator/SKILL.md'
 
+GUIDE = SOURCE.parent / 'references/runta.md'
+
 class InstallTest(unittest.TestCase):
     def test_entrypoints(self):
         for parent in ['.claude', '.agents']:
@@ -24,6 +26,8 @@ class InstallTest(unittest.TestCase):
             self.assertEqual(page.read_text(encoding='utf-8'), (ROOT / 'start.html').read_text(encoding='utf-8'))
             from html import escape
             self.assertIn(escape(SOURCE.read_text(encoding='utf-8')), page.read_text(encoding='utf-8'))
+
+            self.assertIn(escape(GUIDE.read_text(encoding='utf-8')), page.read_text(encoding='utf-8'))
 
     def test_license(self):
         from html import escape
@@ -42,6 +46,7 @@ class InstallTest(unittest.TestCase):
                 self.assertEqual(len(files), 2 if client == 'all' else 1)
                 for path in files:
                     self.assertEqual(path.read_bytes(), SOURCE.read_bytes())
+                    self.assertEqual((path.parent / 'references/runta.md').read_bytes(), GUIDE.read_bytes())
                     self.assertTrue((path.parent / 'agents/openai.yaml').is_file())
                     self.assertEqual((path.parent / 'LICENSE.txt').read_bytes(), (ROOT / 'LICENSE').read_bytes())
                 files[0].write_text('local edit')

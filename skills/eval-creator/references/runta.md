@@ -47,3 +47,22 @@ Example preview for the sorting task
 ## Receive a link
 
 Use `inspect_shared_evaluation` with the full private link. Show the actual task, files, dependencies and verifier. Compare them with the advertised criteria. Stop for explicit approval before importing any code. Importing and running may use the recipient's credits. Call `import_shared_evaluation` with the link and the inspected `approved_revision`. Save the returned ID. Run only when requested, in a fresh session that has not seen the verifier. The link does not send the recipient's results to the creator.
+
+## Export a Harbor task
+
+For a portable directory, map the same synthetic example to these paths. Check the installed Harbor version against the [task format](https://docs.harborframework.com/tasks/overview) and [skill setup](https://docs.harborframework.com/tasks/skills).
+
+```text
+sort-items/
+  task.toml
+  instruction.md
+  environment/
+    Dockerfile
+    items.txt
+  tests/
+    test.sh
+```
+
+Use the installed version's task template for task.toml. Write the decoded instruction to instruction.md, the Dockerfile and input to environment/, and the decoded verifier to tests/test.sh with a Bash shebang. Make the script executable. Keep the same working directory and reward path. Build from a clean allowlist. Exclude credentials, metadata, transcripts, solutions and test files from the image. Repeat the positive and negative checks in the clean environment before comparing agents.
+
+When the skill runs inside a compatible Harbor environment, place its reviewed files under `environment/skills/example/SKILL.md` and sibling reference paths. Add `COPY skills/ /skills/` to that arm's Dockerfile and set `skills_dir = "/skills"` under `[environment]` in task.toml. Ensure the client supports that directory and verify invocation. Keep the baseline free of the skill, including job-provided copies. Do not bake Eval Creator into a candidate image merely because it authored the task.

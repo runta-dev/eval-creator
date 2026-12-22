@@ -12,7 +12,7 @@ p,small,summary{color:#52645c}button,textarea{font:inherit;border:1px solid #cdd
 <main><header><strong>Eval Creator</strong></header>
 <h1 id="title">What should your AI do better?</h1><p id="help">Write one sentence, copy it and paste it into a fresh AI chat. Leave it blank for help getting started.</p><div id="examples"></div>
 <textarea id="idea" placeholder="Would switching models save me time fixing bugs?" rows="4" aria-labelledby="title"></textarea>
-<label><input id="includeRunta" type="checkbox"> Include the Runta guide for hosted runs and sharing</label><br>
+<label><input id="includeRunta" type="checkbox"> Include the Runta guide for sharing and Harbor packaging</label><br>
 <button id="copy">Copy prompt</button><small id="status" role="status"></small>
 <details id="more"><summary id="preview">Review the complete prompt</summary><textarea id="out" readonly rows="10" aria-labelledby="preview"></textarea></details>
 <small id="note">This file works offline. Remove private details before pasting.</small>
@@ -65,6 +65,25 @@ Example preview for the sorting task
 ## Receive a link
 
 Use `inspect_shared_evaluation` with the full private link. Show the actual task, files, dependencies and verifier. Compare them with the advertised criteria. Stop for explicit approval before importing any code. Importing and running may use the recipient&#x27;s credits. Call `import_shared_evaluation` with the link and the inspected `approved_revision`. Save the returned ID. Run only when requested, in a fresh session that has not seen the verifier. The link does not send the recipient&#x27;s results to the creator.
+
+## Export a Harbor task
+
+For a portable directory, map the same synthetic example to these paths. Check the installed Harbor version against the [task format](https://docs.harborframework.com/tasks/overview) and [skill setup](https://docs.harborframework.com/tasks/skills).
+
+```text
+sort-items/
+  task.toml
+  instruction.md
+  environment/
+    Dockerfile
+    items.txt
+  tests/
+    test.sh
+```
+
+Use the installed version&#x27;s task template for task.toml. Write the decoded instruction to instruction.md, the Dockerfile and input to environment/, and the decoded verifier to tests/test.sh with a Bash shebang. Make the script executable. Keep the same working directory and reward path. Build from a clean allowlist. Exclude credentials, metadata, transcripts, solutions and test files from the image. Repeat the positive and negative checks in the clean environment before comparing agents.
+
+When the skill runs inside a compatible Harbor environment, place its reviewed files under `environment/skills/example/SKILL.md` and sibling reference paths. Add `COPY skills/ /skills/` to that arm&#x27;s Dockerfile and set `skills_dir = &quot;/skills&quot;` under `[environment]` in task.toml. Ensure the client supports that directory and verify invocation. Keep the baseline free of the skill, including job-provided copies. Do not bake Eval Creator into a candidate image merely because it authored the task.
 </pre></details>
 <details><summary>MIT License</summary><pre style="white-space:pre-wrap">MIT License
 
@@ -125,11 +144,27 @@ Choose an observable outcome and a way to collect it. For actions, prefer result
 
 Use synthetic inputs. Separate the prompt and inputs shown to the agent from labels, grading code and reference answers. Make it possible to supply a new candidate&#x27;s results. Treat missing or broken evidence separately from a behavioral failure. For subjective behavior, give a reviewer a short decision rule with contrasting anchors and let them record a verdict on new responses. Probe a paraphrase. Matching a list of example sentences only measures wording. Use exact matching only when wording is the requirement.
 
-Challenge the grader with the reported failure, a valid response, a different valid response and a plausible shortcut. Change one property at a time. Repair false accepts or false rejects and rerun prior cases. Reserve a fresh challenge for later.
+Challenge the grader with the reported failure, a valid response, a different valid response and a plausible shortcut. Change one property at a time. Include a valid reply in the requested language and a wrong reply with similar wording. An English keyword rule can silently reject correct answers in other languages. Grade structured decisions when the task permits them. Otherwise use language-aware checks or a fluent reviewer. Route ambiguous translations to review. Repair false accepts or false rejects and rerun prior cases. Reserve a fresh challenge for later.
 
-For comparisons, use the same inputs in fresh sessions. Record model and client, tool access, manual fixes and missing evidence. Distinguish a model writing a patch from an agent independently applying and testing it. If models or tools are unavailable, leave those rows untested. Never send private context to another service without authorization.
+## Run candidates blind
 
-Make the handoff short. Lead with the rule and what the run establishes. Give one immediate next action. For a first try, keep setup optional and offer to score the returned answers here. Keep review instructions out of the prompt the user will copy to a candidate. Give the rerun command, how to supply real evidence and one limitation. Distinguish fixture checks from an actual agent run. Keep private inputs local. Preserve the pass rule when packaging for Harbor or Runta.
+Prefer an authorized local CLI in a fresh session and clean workspace. If it is missing, signed out or unusable, use an authorized independent session only if it inherits no conversation, grader files or answer key. Never run candidates in the parent session that saw the answers. If isolation is unavailable, give a clean handoff and mark the run untested. Disclose any runner change. Never silently substitute a model or send private context to another service without authorization.
+
+Keep raw output private. Before scoring, separate runner diagnostics such as a trailing `[meta]` block using trusted capture boundaries. Preserve candidate-authored text even if it looks like metadata. If the boundary is unclear, mark it for review.
+
+## Compare skills or agents
+
+Use identical inputs, tools and budgets in clean sessions. A single smoke run is exploratory. For a skill A/B, plan at least three independent runs per case per arm, alternating order within budget. Report actual counts and uncertainty. Do not infer a gain from a small sample. Verify from run records that the intended skill version loaded only in the enabled arm. Check explicit invocation when `disable-model-invocation: true`. Test automatic discovery separately. Mark unverified exposure as inconclusive.
+
+Record model, client, tool access, manual fixes and missing capabilities next to each result. A diff-only review, missing compiler or unavailable nested session limits what can be verified. Separate proposed work from executed work. Keep four columns for review tasks. Adapt the anchors to the user&#x27;s rule.
+
+| Decision | Evidence | Noise | Cost |
+| --- | --- | --- | --- |
+| Correct, incorrect or unresolved against the agreed verdict | One point each for a relevant citation, reproducible check and ruling out a plausible alternative. Mark unavailable checks N/A and show the denominator. | Count unsupported or irrelevant findings separately. A minor finding can still be valid. | Report output length and elapsed time separately. Use consistent units. |
+
+## Hand off the evaluation
+
+Make the handoff short. Lead with the rule and what the run establishes. Give one immediate next action. For a first try, keep setup optional and offer to score the returned answers here. Keep review instructions out of the prompt the user will copy to a candidate. Give the rerun command, how to supply real evidence and one limitation. Distinguish fixture checks from an actual agent run. Keep private inputs local. Preserve the pass rule when packaging for Harbor or Runta. For a Harbor directory and skill-enabled image, see the [packaging guide](references/runta.md#export-a-harbor-task).
 
 ## When someone wants to share or rerun on Runta
 

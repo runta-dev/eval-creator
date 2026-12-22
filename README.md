@@ -44,6 +44,8 @@ If your checkout does not preserve symlinks, use the copy command on a separate 
 
 ## Check the grader
 
+Try `python3 evals/language.py` to see how an English keyword check can reject a correct decision in another language and accept a negated one. The example requires a boolean decision. It checks that field alone. Explanation quality needs a separate review.
+
 Run `python3 evals/lesson.py` to see why two simple CSV graders misclassify valid or broken output. The exit status checks the third grader. Try [conversation exercises](evals/conversation.md) and [practice tasks](evals/tasks.md) in fresh sessions, keeping reviewer notes separate.
 
 Use synthetic inputs. Keep private data outside this checkout and review generated code before running it. See [development rules](AGENTS.md).

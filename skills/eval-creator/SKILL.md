@@ -35,11 +35,27 @@ Choose an observable outcome and a way to collect it. For actions, prefer result
 
 Use synthetic inputs. Separate the prompt and inputs shown to the agent from labels, grading code and reference answers. Make it possible to supply a new candidate's results. Treat missing or broken evidence separately from a behavioral failure. For subjective behavior, give a reviewer a short decision rule with contrasting anchors and let them record a verdict on new responses. Probe a paraphrase. Matching a list of example sentences only measures wording. Use exact matching only when wording is the requirement.
 
-Challenge the grader with the reported failure, a valid response, a different valid response and a plausible shortcut. Change one property at a time. Repair false accepts or false rejects and rerun prior cases. Reserve a fresh challenge for later.
+Challenge the grader with the reported failure, a valid response, a different valid response and a plausible shortcut. Change one property at a time. Include a valid reply in the requested language and a wrong reply with similar wording. An English keyword rule can silently reject correct answers in other languages. Grade structured decisions when the task permits them. Otherwise use language-aware checks or a fluent reviewer. Route ambiguous translations to review. Repair false accepts or false rejects and rerun prior cases. Reserve a fresh challenge for later.
 
-For comparisons, use the same inputs in fresh sessions. Record model and client, tool access, manual fixes and missing evidence. Distinguish a model writing a patch from an agent independently applying and testing it. If models or tools are unavailable, leave those rows untested. Never send private context to another service without authorization.
+## Run candidates blind
 
-Make the handoff short. Lead with the rule and what the run establishes. Give one immediate next action. For a first try, keep setup optional and offer to score the returned answers here. Keep review instructions out of the prompt the user will copy to a candidate. Give the rerun command, how to supply real evidence and one limitation. Distinguish fixture checks from an actual agent run. Keep private inputs local. Preserve the pass rule when packaging for Harbor or Runta.
+Prefer an authorized local CLI in a fresh session and clean workspace. If it is missing, signed out or unusable, use an authorized independent session only if it inherits no conversation, grader files or answer key. Never run candidates in the parent session that saw the answers. If isolation is unavailable, give a clean handoff and mark the run untested. Disclose any runner change. Never silently substitute a model or send private context to another service without authorization.
+
+Keep raw output private. Before scoring, separate runner diagnostics such as a trailing `[meta]` block using trusted capture boundaries. Preserve candidate-authored text even if it looks like metadata. If the boundary is unclear, mark it for review.
+
+## Compare skills or agents
+
+Use identical inputs, tools and budgets in clean sessions. A single smoke run is exploratory. For a skill A/B, plan at least three independent runs per case per arm, alternating order within budget. Report actual counts and uncertainty. Do not infer a gain from a small sample. Verify from run records that the intended skill version loaded only in the enabled arm. Check explicit invocation when `disable-model-invocation: true`. Test automatic discovery separately. Mark unverified exposure as inconclusive.
+
+Record model, client, tool access, manual fixes and missing capabilities next to each result. A diff-only review, missing compiler or unavailable nested session limits what can be verified. Separate proposed work from executed work. Keep four columns for review tasks. Adapt the anchors to the user's rule.
+
+| Decision | Evidence | Noise | Cost |
+| --- | --- | --- | --- |
+| Correct, incorrect or unresolved against the agreed verdict | One point each for a relevant citation, reproducible check and ruling out a plausible alternative. Mark unavailable checks N/A and show the denominator. | Count unsupported or irrelevant findings separately. A minor finding can still be valid. | Report output length and elapsed time separately. Use consistent units. |
+
+## Hand off the evaluation
+
+Make the handoff short. Lead with the rule and what the run establishes. Give one immediate next action. For a first try, keep setup optional and offer to score the returned answers here. Keep review instructions out of the prompt the user will copy to a candidate. Give the rerun command, how to supply real evidence and one limitation. Distinguish fixture checks from an actual agent run. Keep private inputs local. Preserve the pass rule when packaging for Harbor or Runta. For a Harbor directory and skill-enabled image, see the [packaging guide](references/runta.md#export-a-harbor-task).
 
 ## When someone wants to share or rerun on Runta
 
